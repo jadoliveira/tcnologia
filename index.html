@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Vantage Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background: linear-gradient(-45deg, #ffffff, #dbeafe, #bfdbfe, #dcfce7);
+background-size: 400% 400%;
+animation: gradientBG 12s ease infinite;
+color:#0d1b2a;
+overflow-x:hidden;
+position:relative;
+}
+
+/* FUNDO ANIMADO */
+
+body::before{
+content:'';
+position:fixed;
+width:600px;
+height:600px;
+background:#22c55e33;
+filter:blur(120px);
+top:-200px;
+right:-150px;
+z-index:-1;
+animation:floatGlow 8s ease-in-out infinite;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:#2563eb33;
+filter:blur(120px);
+bottom:-200px;
+left:-150px;
+z-index:-1;
+animation:floatGlow 10s ease-in-out infinite;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes gradientBG {
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+@keyframes floatGlow{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(30px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+@keyframes fadeLeft{
+from{
+opacity:0;
+transform:translateX(-60px);
+}
+to{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+@keyframes fadeRight{
+from{
+opacity:0;
+transform:translateX(60px);
+}
+to{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-20px);
+}
+
+100%{
+transform:translateY(0);
+}
+}
+
+/* NAVBAR */
+
+header{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.6);
+backdrop-filter:blur(20px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+.logo{
+font-size:32px;
+font-weight:800;
+color:#2563eb;
+}
+
+.logo span{
+color:#22c55e;
+}
+
+nav{
+display:flex;
+gap:35px;
+}
+
+nav a{
+text-decoration:none;
+color:#0d1b2a;
+font-weight:600;
+transition:.3s;
+position:relative;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-6px;
+width:0%;
+height:3px;
+background:#2563eb;
+transition:.3s;
+border-radius:10px;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+.btn-top{
+background:linear-gradient(90deg,#2563eb,#22c55e);
+padding:14px 28px;
+border-radius:14px;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.3s;
+box-shadow:0 10px 30px rgba(37,99,235,0.2);
+}
+
+.btn-top:hover{
+transform:translateY(-5px);
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:150px 8% 80px;
+gap:60px;
+}
+
+.hero-text{
+max-width:600px;
+animation:fadeLeft 1s ease;
+}
+
+.hero-text h1{
+font-size:75px;
+line-height:1.1;
+margin-bottom:25px;
+font-weight:800;
+}
+
+.hero-text h1 span{
+background: linear-gradient(90deg, #2563eb, #22c55e);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero-text p{
+font-size:20px;
+line-height:1.8;
+color:#4b5563;
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.hero-buttons a{
+padding:16px 32px;
+border-radius:16px;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+
+.btn-primary{
+background:linear-gradient(90deg,#2563eb,#22c55e);
+color:white;
+box-shadow:0 10px 30px rgba(37,99,235,0.2);
+}
+
+.btn-secondary{
+border:2px solid #2563eb;
+color:#2563eb;
+background:white;
+}
+
+.hero-buttons a:hover{
+transform:translateY(-5px);
+}
+
+.hero-image{
+flex:1;
+display:flex;
+justify-content:center;
+animation:fadeRight 1s ease;
+}
+
+.hero-image img{
+width:100%;
+max-width:650px;
+border-radius:30px;
+animation:float 5s ease-in-out infinite;
+box-shadow:0 30px 60px rgba(0,0,0,0.15);
+}
+
+/* SECTION */
+
+section{
+padding:100px 8%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title h2{
+font-size:55px;
+margin-bottom:15px;
+}
+
+.section-title p{
+font-size:18px;
+color:#555;
+}
+
+/* SERVICES */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.6);
+backdrop-filter:blur(20px);
+padding:35px;
+border-radius:28px;
+transition:.4s;
+border:1px solid rgba(255,255,255,0.3);
+box-shadow:0 15px 40px rgba(0,0,0,0.05);
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+font-size:26px;
+margin-bottom:15px;
+color:#2563eb;
+}
+
+.card p{
+line-height:1.8;
+color:#555;
+}
+
+/* ABOUT */
+
+.about{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.about img{
+width:100%;
+max-width:500px;
+border-radius:30px;
+box-shadow:0 30px 60px rgba(0,0,0,0.1);
+}
+
+.about-text{
+flex:1;
+}
+
+.about-text h2{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.about-text p{
+font-size:18px;
+line-height:1.9;
+color:#555;
+}
+
+/* CONTACT */
+
+.contact-box{
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(20px);
+padding:60px;
+border-radius:35px;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,0.05);
+}
+
+.contact-box h2{
+font-size:50px;
+margin-bottom:20px;
+}
+
+.contact-box p{
+font-size:18px;
+color:#555;
+margin-bottom:35px;
+}
+
+.contact-box a{
+display:inline-block;
+padding:18px 35px;
+border-radius:18px;
+background:linear-gradient(90deg,#2563eb,#22c55e);
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.3s;
+}
+
+.contact-box a:hover{
+transform:scale(1.05);
+}
+
+/* FOOTER */
+
+footer{
+padding:40px;
+text-align:center;
+color:#555;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:950px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding-top:170px;
+}
+
+.hero-text h1{
+font-size:52px;
+}
+
+nav{
+display:none;
+}
+
+.hero-buttons{
+justify-content:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+Vantage <span>Studio</span>
+</div>
+
+<nav>
+<a href="#inicio">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#sobre">Sobre Nós</a>
+<a href="#contato">Contato</a>
+</nav>
+
+<a href="#contato" class="btn-top">
+Fale Conosco
+</a>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+<div class="hero-text">
+
+<h1>
+Transformamos ideias em
+<span>experiências digitais.</span>
+</h1>
+
+<p>
+Criamos sites modernos, rápidos e profissionais
+para elevar negócios através da internet.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#contato" class="btn-primary">
+Quero um Site
+</a>
+
+<a href="#servicos" class="btn-secondary">
+Ver Serviços
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<!-- SERVIÇOS -->
+
+<section id="servicos">
+
+<div class="section-title">
+
+<h2>Serviços</h2>
+
+<p>
+Soluções modernas para sua presença digital
+</p>
+
+</div>
+
+<div class="services">
+
+<div class="card">
+<h3>Criação de Sites</h3>
+<p>
+Sites modernos e responsivos para empresas e negócios.
+</p>
+</div>
+
+<div class="card">
+<h3>Landing Pages</h3>
+<p>
+Páginas focadas em conversão e vendas online.
+</p>
+</div>
+
+<div class="card">
+<h3>Design Moderno</h3>
+<p>
+Layouts premium com visual profissional e elegante.
+</p>
+</div>
+
+<div class="card">
+<h3>Suporte</h3>
+<p>
+Acompanhamento e ajuda completa para seu projeto.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SOBRE -->
+
+<section id="sobre">
+
+<div class="about">
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop">
+
+<div class="about-text">
+
+<h2>Sobre Nós</h2>
+
+<p>
+Somos uma agência digital focada em criar experiências modernas,
+unindo design, tecnologia e criatividade para transformar ideias
+em projetos incríveis.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTATO -->
+
+<section id="contato">
+
+<div class="contact-box">
+
+<h2>Vamos trabalhar juntos?</h2>
+
+<p>
+Entre em contato e transforme sua ideia em um site profissional.
+</p>
+
+<a href="#">
+Chamar no WhatsApp
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Vantage Studio — Todos os direitos reservados.
+
+</footer>
+
+</body>
+</html>
